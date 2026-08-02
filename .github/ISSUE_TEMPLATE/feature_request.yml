@@ -1,0 +1,33 @@
+name: Предложить улучшение
+description: Идея новой возможности или изменения поведения
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает
+      description: Опишите ситуацию, в которой текущего поведения не хватает.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Что предлагаете
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Что уже пробовали
+      description: Обходные пути, другие приложения, настройки.
+
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Приватность
+      options:
+        - label: >
+            Моё предложение отправляет данные пользователя в сеть, пишет их на диск
+            или кладёт в буфер обмена (тогда опишите это выше подробнее).

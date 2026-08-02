@@ -1,0 +1,36 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    name: Линтер и компиляция
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Установить инструменты
+        run: pip install ruff pytest
+
+      - name: ruff check
+        run: ruff check .
+
+      # Тесты покрывают модули без тяжёлых зависимостей (notes, translate).
+      # Запись звука и трей в CI не поднять, поэтому для остального —
+      # проверка синтаксиса.
+      - name: pytest
+        run: pytest tests -q
+
+      - name: Проверить синтаксис
+        run: python -m compileall -q micron run.pyw

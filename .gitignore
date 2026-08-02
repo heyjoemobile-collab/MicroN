@@ -1,0 +1,46 @@
+# --- Личные данные: НИКОГДА не коммитить ---
+# Расшифровки голосовых заметок пользователя
+notes/
+# Последняя запись с микрофона (отладочный дамп)
+last_recording.wav
+*.wav
+# Рабочий конфиг: содержит абсолютные пути с именем пользователя
+config.json
+config.json.tmp
+
+# --- Окружение ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# --- Windows ---
+*.lnk
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Редакторы и инструменты ---
+.vscode/
+.idea/
+.claude/settings.local.json
+*.swp
+*~
+
+# --- Модели faster-whisper (скачиваются при первом запуске) ---
+models/
+*.bin

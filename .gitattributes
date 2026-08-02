@@ -1,0 +1,11 @@
+# В репозитории храним LF, в рабочей копии Windows git развернёт в CRLF.
+* text=auto eol=lf
+
+# .bat должен быть с CRLF, иначе cmd.exe спотыкается на длинных строках.
+*.bat text eol=crlf
+
+# Бинарные файлы не трогаем.
+*.ico binary
+*.wav binary
+*.png binary
+*.lnk binary

@@ -1,0 +1,64 @@
+name: Сообщить об ошибке
+description: Что-то работает не так, как описано
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Спасибо за отчёт. **Не прикладывайте свои заметки и записи голоса** —
+        если нужен пример, придумайте безобидный текст.
+
+        Нашли уязвимость? Не заводите публичный issue, действуйте по
+        [SECURITY.md](../blob/main/SECURITY.md).
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: Что произошло
+      description: Что вы делали, что ожидали увидеть и что увидели вместо этого.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести
+      placeholder: |
+        1. Нажал X2
+        2. Сказал фразу
+        3. Нажал X2 ещё раз
+        4. ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Текст ошибки
+      description: >
+        Запустите `.venv\Scripts\python run.pyw` из консоли, повторите действие
+        и вставьте трейсбек целиком.
+      render: text
+
+  - type: input
+    id: versions
+    attributes:
+      label: Windows и Python
+      placeholder: "Windows 10 22H2, Python 3.12.4"
+    validations:
+      required: true
+
+  - type: input
+    id: model
+    attributes:
+      label: Модель Whisper
+      placeholder: "small"
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Настройки
+      description: >
+        Содержимое `config.json` — **уберите из него `notes_dir`**, если путь
+        содержит ваше имя пользователя.
+      render: json
