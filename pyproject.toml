@@ -30,6 +30,10 @@ packages = ["micron"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+# Пакет не устанавливается (это приложение, а не библиотека), поэтому корень
+# проекта кладём в sys.path явно: скрипт `pytest`, в отличие от
+# `python -m pytest`, текущий каталог туда не добавляет.
+pythonpath = ["."]
 
 [tool.ruff]
 line-length = 88
